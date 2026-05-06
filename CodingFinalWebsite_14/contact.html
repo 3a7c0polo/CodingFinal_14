@@ -1,0 +1,47 @@
+<html>
+    <head>
+        <title>Contact</title>
+        <style>
+            body {
+                background-color: black;
+                color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Sign Up for More Airplane Facts</h1>
+        <img src="https://www.militarytimes.com/resizer/v2/2K4XOG2XK5FUDPEZNBHXOVNCF4.jpg?auth=9c343aaf4e8d7c84a3c3992b23dfe9686e9597a605d99cb9f3c5e24981c8847f&width=1024&height=409" width="600">
+        <br>
+        <br>
+        <input type="checkbox" id="confirm">
+        I want to receive airplane facts
+        <br>
+        <br>
+        First Name: <input type="text" id="fName"><br><br>
+        Last Name: <input type="text" id="lName"><br><br>
+        Email: <input type="text" id="email"><br><br>
+        <button onclick="submitForm()">Sign Me Up</button>
+        <br>
+        <p id="errMsg" style="color: red; display: none;">Please fill out all fields and check the box.</p>
+        <p id="successMsg" style="color: green; display: none;">You are signed up!</p>
+        <br>
+        <a href="index.html" style="color: white;">Go Back to Home Page</a>
+
+        <script>
+            function submitForm() {
+                var fName = document.getElementById('fName').value.trim();
+                var lName = document.getElementById('lName').value.trim();
+                var email = document.getElementById('email').value.trim();
+                var confirm = document.getElementById('confirm').checked;
+
+                if (fName == '' || lName == '' || email == '' || confirm == false) {
+                    document.getElementById('errMsg').style.display = 'block';
+                    document.getElementById('successMsg').style.display = 'none';
+                } else {
+                    document.getElementById('successMsg').style.display = 'block';
+                    document.getElementById('errMsg').style.display = 'none';
+                }
+            }
+        </script>
+    </body>
+</html>

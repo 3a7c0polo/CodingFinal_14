@@ -1,0 +1,168 @@
+<html>
+  <head>
+    <title>Catch them all!</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  </head>
+  <body>
+    <script>
+
+      var playerX = 250;
+      var playerY = 460;
+      var playerSize = 60;
+      var playerSpeed = 4;
+
+      var score = 0;
+      var missed = 0;
+
+      var won = false;
+      var lost = false;
+
+      // arrays for the falling circles
+      var circleX = [];
+      var circleY = [];
+      var circleSpd = [];
+      var circleSize = [];
+
+      function setup() {
+        createCanvas(500, 500);
+
+        // for loop to create 5 circles at the start
+        for (var i = 0; i < 5; i++) {
+          circleX.push(random(20, 480));
+          circleY.push(random(-400, -20));
+          circleSpd.push(random(2, 5));
+          circleSize.push(random(20, 45));
+        }
+      }
+
+      function drawPlayer() {
+        fill(220, 60, 60);
+        noStroke();
+        rect(playerX - playerSize / 2, playerY - playerSize / 2, playerSize, playerSize);
+      }
+
+      function movePlayer() {
+        if (keyIsDown(LEFT_ARROW) || keyIsDown(65)) {
+          playerX = playerX - playerSpeed;
+        } else if (keyIsDown(RIGHT_ARROW) || keyIsDown(68)) {
+          playerX = playerX + playerSpeed;
+        }
+
+        if (playerX < playerSize / 2) {
+          playerX = playerSize / 2;
+        } else if (playerX > 500 - playerSize / 2) {
+          playerX = 500 - playerSize / 2;
+        }
+      }
+
+      function drawCircles() {
+        for (var i = 0; i < circleX.length; i++) {
+          fill(0);
+          noStroke();
+          circle(circleX[i], circleY[i], circleSize[i]);
+        }
+      }
+
+      function moveCircles() {
+        for (var i = 0; i < circleX.length; i++) {
+          circleY[i] = circleY[i] + circleSpd[i];
+
+          // check if circle hits the player
+          if (circleY[i] > playerY - playerSize / 2 && circleY[i] < playerY + playerSize / 2) {
+            if (circleX[i] > playerX - playerSize / 2 && circleX[i] < playerX + playerSize / 2) {
+              score = score + 1;
+              resetCircle(i);
+            }
+          }
+
+          // check if circle fell off the bottom
+          if (circleY[i] > 500) {
+            missed = missed + 1;
+            resetCircle(i);
+          }
+        }
+      }
+
+      function resetCircle(i) {
+        circleX[i] = random(20, 480);
+        circleY[i] = random(-300, -20);
+        circleSpd[i] = random(2, 5);
+        circleSize[i] = random(20, 45);
+      }
+
+      function drawScore() {
+        fill(0);
+        textSize(18);
+        textAlign(LEFT);
+        text("Caught: " + score, 10, 25);
+        text("Missed: " + missed, 10, 50);
+      }
+
+      function checkGameOver() {
+        if (score >= 3) {
+          won = true;
+        }
+
+        if (missed >= 5) {
+          lost = true;
+        }
+      }
+
+      function drawBorder() {
+        noFill();
+        stroke(0);
+        strokeWeight(4);
+        rect(0, 0, 500, 500);
+        noStroke();
+      }
+
+      function showWinMessage() {
+        if (won == true) {
+          fill(0, 0, 0, 160);
+          rect(0, 0, 500, 500);
+          fill(0, 200, 80);
+          textSize(36);
+          textAlign(CENTER);
+          text("Congrats You Did It!", 250, 220);
+          fill(255);
+          textSize(18);
+          text("You caught 3 circles!", 250, 270);
+          text("Refresh to play again", 250, 300);
+        }
+      }
+
+      function showLoseMessage() {
+        if (lost == true) {
+          fill(0, 0, 0, 160);
+          rect(0, 0, 500, 500);
+          fill(220, 60, 60);
+          textSize(48);
+          textAlign(CENTER);
+          text("Game Over!", 250, 220);
+          fill(255);
+          textSize(18);
+          text("You missed 5 circles!", 250, 270);
+          text("Refresh to play again", 250, 300);
+        }
+      }
+
+      function draw() {
+        background(255, 255, 255);
+        drawBorder();
+
+        if (won == false && lost == false) {
+          movePlayer();
+          moveCircles();
+          checkGameOver();
+        }
+
+        drawCircles();
+        drawPlayer();
+        drawScore();
+        showWinMessage();
+        showLoseMessage();
+      }
+
+    </script>
+  </body>
+</html>
